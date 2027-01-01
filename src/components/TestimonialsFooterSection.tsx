@@ -66,7 +66,7 @@ export function TestimonialsFooterSection() {
               store or at home
             </h2>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#665D52]">
-              Visit our Mandipet showroom in Davanagere for private bridal consultations or book a guided WhatsApp video viewing.
+              Visit our Mandipet showroom in Davanagere for private bridal consultations, try-ons, and in-store purchases.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
@@ -75,6 +75,15 @@ export function TestimonialsFooterSection() {
               >
                 Book a viewing
               </button>
+              <a
+                href={BUSINESS_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#B88B4A]/50 bg-white/85 px-5 py-3 text-xs font-medium text-[#181614] transition-colors hover:bg-white"
+              >
+                <MapPin className="h-3.5 w-3.5 text-[#B88B4A]" />
+                <span>Google Maps</span>
+              </a>
               <a
                 href={`https://wa.me/${BUSINESS_INFO.whatsappDigits}`}
                 target="_blank"
@@ -174,15 +183,47 @@ export function TestimonialsFooterSection() {
                   </div>
                 </div>
                 <a
-                  href={BUSINESS_INFO.googleProfileUrl}
+                  href={BUSINESS_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 pt-1 font-medium text-[#181614] underline underline-offset-4"
                 >
-                  <span>Get Directions on Google</span>
+                  <span>Open in Google Maps</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Showroom Map Card */}
+        <div className="mx-auto mb-10 max-w-[1360px] px-5 sm:px-10">
+          <div className="overflow-hidden rounded-3xl border border-[#181614]/10 bg-white/80 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#181614]/8 px-5 py-3.5 text-xs">
+              <div className="flex items-center gap-2 text-[#181614]">
+                <MapPin className="h-4 w-4 text-[#B88B4A]" />
+                <span className="font-medium">
+                  {BUSINESS_INFO.name} — {BUSINESS_INFO.address}, {BUSINESS_INFO.city}
+                </span>
+              </div>
+              <a
+                href={BUSINESS_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#181614] px-4 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-[#322C26]"
+              >
+                <span>Get Directions</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+            <div className="relative h-56 w-full bg-[#EAE2D6] sm:h-64">
+              <iframe
+                title="Mudegowdru Vinayaka Jewelries Davanagere Location"
+                src={BUSINESS_INFO.googleMapsEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0"
+              />
             </div>
           </div>
         </div>

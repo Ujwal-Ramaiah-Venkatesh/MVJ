@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { MapPin } from "lucide-react";
 import { CRAFT_STEPS, CraftStep, formatINR } from "@/data/catalog";
+import { BUSINESS_INFO } from "@/data/catalog";
 import { useStore } from "@/context/StoreContext";
 
 function CraftIllustration({ iconKey }: { iconKey: CraftStep["iconKey"] }) {
@@ -151,9 +153,15 @@ export function TrustCraftSection() {
         </button>
 
         {/* Bottom-left Micro-Caption */}
-        <p className="mt-10 self-start text-[10px] font-medium tracking-[0.28em] text-[#8D8173] uppercase">
-          MANDIPET, DAVANAGERE · KARNATAKA
-        </p>
+        <a
+          href={BUSINESS_INFO.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 inline-flex items-center gap-1.5 self-start text-[10px] font-medium tracking-[0.28em] text-[#8D8173] uppercase transition-colors hover:text-[#181614]"
+        >
+          <MapPin className="h-3 w-3 text-[#B88B4A]" />
+          <span>MANDIPET, DAVANAGERE · KARNATAKA · OPEN GOOGLE MAPS</span>
+        </a>
       </section>
 
       {/* Section 6: 5-Step Craftsmanship Row */}

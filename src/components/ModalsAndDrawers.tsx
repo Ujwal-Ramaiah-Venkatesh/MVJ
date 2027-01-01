@@ -188,13 +188,13 @@ export function ModalsAndDrawers() {
                 </button>
                 <div className="mt-2.5 grid grid-cols-2 gap-2">
                   <a
-                    href={BUSINESS_INFO.googleProfileUrl}
+                    href={BUSINESS_INFO.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1.5 rounded-full border border-[#181614]/20 py-2.5 text-[11px] font-medium text-[#181614] hover:bg-white"
                   >
                     <MapPin className="h-3.5 w-3.5 text-[#B88B4A]" />
-                    <span>Directions</span>
+                    <span>Google Maps</span>
                   </a>
                   <a
                     href={openWhatsAppWithBag()}
@@ -538,9 +538,17 @@ export function ModalsAndDrawers() {
             <div className="flex items-center justify-between border-b border-[#181614]/10 pb-3">
               <div>
                 <h3 className="font-serif-editorial text-3xl text-[#181614]">Book a viewing</h3>
-                <p className="text-[11px] text-[#7D7163]">
-                  {BUSINESS_INFO.address}, {BUSINESS_INFO.city}
-                </p>
+                <a
+                  href={BUSINESS_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#7D7163] underline-offset-4 hover:text-[#181614] hover:underline"
+                >
+                  <MapPin className="h-3 w-3 text-[#B88B4A]" />
+                  <span>
+                    {BUSINESS_INFO.address}, {BUSINESS_INFO.city} (Google Maps)
+                  </span>
+                </a>
               </div>
               <button
                 onClick={() => {
@@ -691,12 +699,17 @@ export function ModalsAndDrawers() {
               )}
             </div>
 
-            <div className="mt-5 flex items-center gap-2 rounded-2xl border border-[#181614]/10 bg-white p-3 text-[11px] text-[#5B5248]">
+            <a
+              href={BUSINESS_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 flex items-center gap-2 rounded-2xl border border-[#181614]/10 bg-white p-3 text-[11px] text-[#5B5248] transition-colors hover:border-[#B88B4A]"
+            >
               <MapPin className="h-4 w-4 shrink-0 text-[#B88B4A]" />
               <span>
-                {BUSINESS_INFO.name}, {BUSINESS_INFO.address}, {BUSINESS_INFO.city}
+                {BUSINESS_INFO.name}, {BUSINESS_INFO.address}, {BUSINESS_INFO.city} — Open in Google Maps →
               </span>
-            </div>
+            </a>
           </div>
         </div>
       )}

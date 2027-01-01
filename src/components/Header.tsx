@@ -255,6 +255,15 @@ export function Header() {
             <button onClick={() => jumpTo("showroom")} className="text-left">
               Mandipet Showroom
             </button>
+            <a
+              href={BUSINESS_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-left text-[#9A6F2E]"
+            >
+              Directions (Google Maps) →
+            </a>
           </div>
 
           <div className="mt-auto grid grid-cols-2 gap-3 border-t border-[#181614]/10 pt-5">

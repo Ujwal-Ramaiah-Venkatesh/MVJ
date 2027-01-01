@@ -20,6 +20,8 @@ export interface BusinessInfo {
   phoneDisplay: string;
   whatsappDigits: string;
   googleProfileUrl: string;
+  googleMapsUrl: string;
+  googleMapsEmbedUrl: string;
   rating: string;
   hours: {
     regular: string;
@@ -42,6 +44,10 @@ export const BUSINESS_INFO: BusinessInfo = {
   phoneDisplay: "+91 85535 55651",
   whatsappDigits: "918553555651",
   googleProfileUrl: "https://www.google.com/search?kgmid=%2Fg%2F11s8z35564",
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Mudegowdru+Vinayaka+Jewelries+Morigere+Building+637%2F6+Binny+Company+Road+Mandipet+Davanagere+Karnataka+577001",
+  googleMapsEmbedUrl:
+    "https://maps.google.com/maps?q=Mudegowdru+Vinayaka+Jewelries,+Mandipet,+Davanagere,+Karnataka+577001&t=&z=16&ie=UTF8&iwloc=&output=embed",
   rating: "4.6",
   hours: {
     regular: "Mon – Fri & Sun: 10:00 AM – 8:30 PM",
