@@ -83,10 +83,6 @@ export function CollectionsSection() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 flex items-center justify-center"
           >
-            {/* Subtle halo circles echoing reference layout */}
-            <div className="pointer-events-none absolute -top-6 right-0 h-10 w-10 rounded-full border border-[#B88B4A]/30 sm:-top-10 sm:right-[-110px] sm:h-12 sm:w-12" />
-            <div className="pointer-events-none absolute bottom-2 -left-4 h-12 w-12 rounded-full border border-[#B88B4A]/25 sm:bottom-4 sm:left-[-140px] sm:h-16 sm:w-16" />
-
             <img
               src={current.heroImage}
               alt={`${current.title} collection from Mudegowdru Vinayaka Jewelries`}
