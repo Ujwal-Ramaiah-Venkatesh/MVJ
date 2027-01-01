@@ -116,8 +116,8 @@ export function FestiveEditSection() {
                   </h3>
                   <div className="mt-1 flex items-center justify-between">
                     <span className="text-xs text-[#DFC496] tabular-nums">{priceLabel}</span>
-                    <span className="rounded-full border border-white/25 px-2.5 py-0.5 text-[10px] text-white/90 opacity-0 transition-opacity group-hover:opacity-100">
-                      + Bag
+                    <span className="rounded-full border border-white/25 px-2.5 py-0.5 text-[10px] text-white/90 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                      + Cart
                     </span>
                   </div>
                 </div>
@@ -127,7 +127,7 @@ export function FestiveEditSection() {
         </div>
 
         <p className="mt-10 text-center text-[11px] tracking-[0.22em] text-[#C8B9A6] uppercase">
-          Tap any festive piece to add to inquiry bag · {formatINR(minCoinPrice)} onwards
+          Tap any piece to add to cart · Visit our Mandipet showroom to buy · {formatINR(minCoinPrice)} onwards
         </p>
       </div>
     </section>

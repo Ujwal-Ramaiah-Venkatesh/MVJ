@@ -49,8 +49,8 @@ export function CollectionsSection() {
       </div>
 
       {/* Center Stage: Giant Sliding Typography + True Transparent Jewellery Cutout */}
-      <div className="relative my-8 flex min-h-[380px] w-full items-center justify-center sm:min-h-[470px]">
-        {/* Bold Editorial Typography cleanly visible behind & through open necklace centers */}
+      <div className="relative my-6 flex min-h-[340px] w-full flex-col items-center justify-center sm:my-8 sm:min-h-[470px]">
+        {/* Bold Editorial Typography cleanly visible above/behind cutouts on mobile & desktop */}
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id + "-watermark"}
@@ -58,14 +58,14 @@ export function CollectionsSection() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -45 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none"
+            className="pointer-events-none relative z-0 mb-2 flex items-center justify-center select-none sm:absolute sm:inset-0 sm:mb-0"
           >
             <span
               style={{ color: current.watermarkColor }}
               className={`font-serif-editorial text-center leading-none font-normal uppercase whitespace-nowrap ${
                 current.watermark.length > 7
-                  ? "text-[11vw] tracking-[0.08em] sm:text-[108px] lg:text-[148px]"
-                  : "text-[15.5vw] tracking-[0.1em] sm:text-[148px] lg:text-[192px]"
+                  ? "text-[13.5vw] tracking-[0.06em] sm:text-[108px] lg:text-[148px]"
+                  : "text-[20vw] tracking-[0.08em] sm:text-[148px] lg:text-[192px]"
               }`}
             >
               {current.watermark}
@@ -84,13 +84,13 @@ export function CollectionsSection() {
             className="relative z-10 flex items-center justify-center"
           >
             {/* Subtle halo circles echoing reference layout */}
-            <div className="pointer-events-none absolute -top-10 right-2 h-12 w-12 rounded-full border border-[#B88B4A]/30 sm:right-[-110px]" />
-            <div className="pointer-events-none absolute bottom-4 -left-8 h-16 w-16 rounded-full border border-[#B88B4A]/25 sm:left-[-140px]" />
+            <div className="pointer-events-none absolute -top-6 right-0 h-10 w-10 rounded-full border border-[#B88B4A]/30 sm:-top-10 sm:right-[-110px] sm:h-12 sm:w-12" />
+            <div className="pointer-events-none absolute bottom-2 -left-4 h-12 w-12 rounded-full border border-[#B88B4A]/25 sm:bottom-4 sm:left-[-140px] sm:h-16 sm:w-16" />
 
             <img
               src={current.heroImage}
               alt={`${current.title} collection from Mudegowdru Vinayaka Jewelries`}
-              className="h-[310px] w-auto max-w-[90vw] object-contain drop-shadow-[0_22px_34px_rgba(78,52,24,0.22)] sm:h-[430px]"
+              className="h-[245px] w-auto max-w-[88vw] object-contain drop-shadow-[0_22px_34px_rgba(78,52,24,0.22)] sm:h-[430px]"
             />
           </motion.div>
         </AnimatePresence>

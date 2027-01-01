@@ -186,9 +186,9 @@ export function DailyClockSection() {
 
         {/* Center: Large Circular 12-Hour Analog Clock Face */}
         <div className="flex justify-center lg:col-span-6">
-          <div className="relative flex h-[340px] w-[340px] items-center justify-center rounded-full border border-white/85 bg-[#FAF6F0]/80 shadow-[0_32px_85px_-20px_rgba(128,100,60,0.18)] sm:h-[520px] sm:w-[520px]">
+          <div className="relative flex h-[300px] w-[300px] items-center justify-center rounded-full border border-white/85 bg-[#FAF6F0]/80 shadow-[0_32px_85px_-20px_rgba(128,100,60,0.18)] sm:h-[520px] sm:w-[520px]">
             {/* Subtle inner concentric ring */}
-            <div className="pointer-events-none absolute inset-12 rounded-full border border-[#181614]/7" />
+            <div className="pointer-events-none absolute inset-9 rounded-full border border-[#181614]/7 sm:inset-12" />
 
             {/* 12 Jewellery Pieces Around Dial */}
             {DAILY_CLOCK_ITEMS.map((item, idx) => {
@@ -206,7 +206,7 @@ export function DailyClockSection() {
                   onClick={() => setSelectedIndex(idx)}
                   aria-label={`${item.hourLabel} - ${item.name}`}
                   style={{ left: `${x}%`, top: `${y}%` }}
-                  className={`group absolute flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-all duration-300 sm:h-[82px] sm:w-[82px] ${
+                  className={`group absolute flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-all duration-300 sm:h-[82px] sm:w-[82px] ${
                     isSelected
                       ? "z-20 scale-[1.14] bg-white shadow-[0_14px_34px_rgba(162,122,55,0.32)] ring-2 ring-[#B88B4A]/55"
                       : "z-10 hover:scale-110 hover:bg-white/80"
@@ -214,8 +214,8 @@ export function DailyClockSection() {
                 >
                   <JewelryPieceVisual motif={item.motif} />
                   {isSelected && (
-                    <span className="absolute -right-1.5 -bottom-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#B88B4A] text-[8px] font-bold tracking-[0.06em] text-white shadow-sm">
-                      SHOP
+                    <span className="absolute -right-1.5 -bottom-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#B88B4A] text-[7.5px] font-bold tracking-[0.06em] text-white shadow-sm sm:h-7 sm:w-7 sm:text-[8px]">
+                      VIEW
                     </span>
                   )}
                 </button>
@@ -229,14 +229,14 @@ export function DailyClockSection() {
                 animate={{ rotate: hourAngle }}
                 transition={{ type: "spring", stiffness: 120, damping: 18 }}
                 style={{ transformOrigin: "50% 100%" }}
-                className="absolute bottom-1/2 left-1/2 h-[78px] w-[4px] -translate-x-1/2 rounded-full bg-gradient-to-t from-[#A27632] to-[#DEC083] sm:h-[118px]"
+                className="absolute bottom-1/2 left-1/2 h-[66px] w-[3.5px] -translate-x-1/2 rounded-full bg-gradient-to-t from-[#A27632] to-[#DEC083] sm:h-[118px] sm:w-[4px]"
               />
               {/* Minute hand */}
               <motion.div
                 animate={{ rotate: minuteAngle }}
                 transition={{ type: "spring", stiffness: 90, damping: 20 }}
                 style={{ transformOrigin: "50% 100%" }}
-                className="absolute bottom-1/2 left-1/2 h-[108px] w-[1.5px] -translate-x-1/2 rounded-full bg-[#6E655B]/75 sm:h-[164px]"
+                className="absolute bottom-1/2 left-1/2 h-[92px] w-[1.5px] -translate-x-1/2 rounded-full bg-[#6E655B]/75 sm:h-[164px]"
               />
               <div className="absolute inset-0.5 rounded-full bg-[#F5F0E9]" />
             </div>
@@ -277,8 +277,11 @@ export function DailyClockSection() {
               }
               className="mt-5 rounded-full bg-[#181614] px-5 py-2.5 text-xs font-medium text-white transition-all hover:bg-[#322C26]"
             >
-              Add to bag
+              Add to cart
             </button>
+            <p className="mt-2.5 text-[10px] text-[#7D7163]">
+              Visit our Mandipet showroom to purchase
+            </p>
           </motion.div>
         </div>
       </div>

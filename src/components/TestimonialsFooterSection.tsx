@@ -197,7 +197,7 @@ export function TestimonialsFooterSection() {
 
         {/* Full-Bleed Giant Hairline Outline Watermark Typography */}
         <div className="pointer-events-none w-full overflow-hidden pt-4 select-none">
-          <p className="font-serif-editorial outline-watermark w-full text-center text-[13.5vw] leading-[0.76] font-light tracking-[0.06em] uppercase">
+          <p className="font-serif-editorial outline-watermark w-full text-center text-[11.8vw] leading-[0.76] font-light tracking-[0.04em] uppercase sm:text-[13.5vw] sm:tracking-[0.06em]">
             MUDEGOWDRU
           </p>
         </div>

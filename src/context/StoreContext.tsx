@@ -203,8 +203,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         )}`
     );
     const message =
-      `Namaskara ${BUSINESS_INFO.name}! I would like to enquire about the following pieces from your website:\n\n` +
-      (lines.length > 0 ? lines.join("\n") + `\n\nEstimated Total: ${formatINR(bagTotal)}` : "General showroom enquiry") +
+      `Namaskara ${BUSINESS_INFO.name}! I have shortlisted these pieces in my Cart and would like to visit your Mandipet showroom to try & buy them:\n\n` +
+      (lines.length > 0 ? lines.join("\n") + `\n\nEstimated Total: ${formatINR(bagTotal)}` : "General showroom visit inquiry") +
       `\n\nReferenced 22K rate: ${formatINR(rates.goldRates["22K"])}/g. Please confirm availability.`;
     return `https://wa.me/${BUSINESS_INFO.whatsappDigits}?text=${encodeURIComponent(message)}`;
   };

@@ -110,7 +110,7 @@ export function ProductConfiguratorSection() {
               onMouseEnter={() => setZoomHover(true)}
               onMouseLeave={() => setZoomHover(false)}
               onMouseMove={handleMouseMove}
-              className="relative flex h-[370px] w-full cursor-crosshair items-center justify-center overflow-hidden rounded-3xl border border-[#181614]/8 bg-gradient-to-b from-[#FAF5EE] to-[#EAE0D0] p-6 sm:h-[480px]"
+              className="relative flex h-[320px] w-full cursor-crosshair items-center justify-center overflow-hidden rounded-3xl border border-[#181614]/8 bg-gradient-to-b from-[#FAF5EE] to-[#EAE0D0] p-4 sm:h-[480px] sm:p-6"
             >
               <img
                 src={activeImage}
@@ -281,7 +281,7 @@ export function ProductConfiguratorSection() {
                   }
                   className="flex-1 rounded-full bg-[#181614] py-3.5 text-xs font-medium text-white transition-all hover:bg-[#322C26]"
                 >
-                  Add to bag
+                  Add to cart
                 </button>
                 <button
                   onClick={() => toggleWishlist(FLAGSHIP_PRODUCT.id)}
@@ -297,7 +297,7 @@ export function ProductConfiguratorSection() {
               </div>
 
               <p className="mt-3 text-center text-[10px] leading-relaxed text-[#8A7F73]">
-                Indicative Mandipet showroom rates · final billing reflects live day&apos;s gold rate &amp; exact net weight.
+                Shortlist to cart · Visit our Mandipet, Davanagere showroom to try &amp; purchase at today&apos;s live rate.
               </p>
             </div>
           </div>

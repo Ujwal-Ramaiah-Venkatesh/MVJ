@@ -87,34 +87,40 @@ export function ModalsAndDrawers() {
 
   return (
     <>
-      {/* 1. Slide-Over Bag & WhatsApp Inquiry Drawer */}
+      {/* 1. Slide-Over Showroom Cart Drawer (No Online Checkout — Visit Shop to Buy) */}
       {bagOpen && (
         <div className="fixed inset-0 z-[80] flex justify-end bg-black/45 backdrop-blur-sm">
-          <div className="flex h-full w-full max-w-md flex-col bg-[#FAF6F0] p-6 shadow-2xl">
+          <div className="flex h-full w-full max-w-md flex-col bg-[#FAF6F0] p-5 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-[#181614]/10 pb-4">
               <div>
                 <h3 className="font-serif-editorial text-2xl font-normal text-[#181614]">
-                  Your Inquiry Bag
+                  Your Showroom Cart
                 </h3>
                 <p className="text-[11px] text-[#7D7163]">
-                  {BUSINESS_INFO.name} · Mandipet, Davanagere
+                  Shortlist pieces to try &amp; buy in-store at Mandipet
                 </p>
               </div>
               <button
                 onClick={() => setBagOpen(false)}
-                aria-label="Close bag"
+                aria-label="Close cart"
                 className="rounded-full border border-[#181614]/15 p-2 hover:bg-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
+            {/* In-store purchase notice banner */}
+            <div className="mt-3 rounded-2xl border border-[#B88B4A]/35 bg-[#F3EAD9]/70 px-3.5 py-2.5 text-[11px] leading-relaxed text-[#4F473E]">
+              <strong className="text-[#181614]">In-Store Purchase Only:</strong> Online checkout is disabled. Please visit{" "}
+              <strong>{BUSINESS_INFO.name}</strong> ({BUSINESS_INFO.address}) to inspect and purchase.
+            </div>
+
             <div className="mt-4 flex-1 space-y-4 overflow-y-auto pr-1">
               {bag.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <p className="font-serif-editorial text-2xl text-[#4F473E]">Your bag is empty</p>
+                  <p className="font-serif-editorial text-2xl text-[#4F473E]">Your cart is empty</p>
                   <p className="mt-1 max-w-xs text-xs text-[#7D7163]">
-                    Select a piece from the Bridal Clock, Mayuri Haar configurator, or Festive Edit to reserve or enquire.
+                    Add pieces from the Bridal Clock, Mayuri Haar configurator, or Festive Edit to shortlist them for your showroom visit.
                   </p>
                 </div>
               ) : (
@@ -165,29 +171,41 @@ export function ModalsAndDrawers() {
             {bag.length > 0 && (
               <div className="mt-4 border-t border-[#181614]/10 pt-4">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-xs text-[#665D52]">Estimated Total (incl. 3% GST)</span>
+                  <span className="text-xs text-[#665D52]">Estimated In-Store Total (incl. 3% GST)</span>
                   <span className="font-serif-editorial text-2xl font-medium text-[#181614] tabular-nums">
                     {formatINR(bagTotal)}
                   </span>
                 </div>
-                <a
-                  href={openWhatsAppWithBag()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#181614] py-3.5 text-xs font-medium text-white transition-colors hover:bg-[#322C26]"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Send Order Inquiry on WhatsApp ({BUSINESS_INFO.phoneDisplay})</span>
-                </a>
                 <button
                   onClick={() => {
                     setBagOpen(false);
                     setBookingOpen(true);
                   }}
-                  className="mt-2.5 w-full rounded-full border border-[#181614]/20 py-2.5 text-xs font-medium text-[#181614] hover:bg-white"
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#181614] py-3.5 text-xs font-medium text-white transition-colors hover:bg-[#322C26]"
                 >
-                  Or Book Mandipet Showroom Viewing
+                  <Calendar className="h-4 w-4" />
+                  <span>Book Showroom Visit to Buy</span>
                 </button>
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  <a
+                    href={BUSINESS_INFO.googleProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 rounded-full border border-[#181614]/20 py-2.5 text-[11px] font-medium text-[#181614] hover:bg-white"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-[#B88B4A]" />
+                    <span>Directions</span>
+                  </a>
+                  <a
+                    href={openWhatsAppWithBag()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 rounded-full border border-[#181614]/20 py-2.5 text-[11px] font-medium text-[#181614] hover:bg-white"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-[#B88B4A]" />
+                    <span>Check Stock</span>
+                  </a>
+                </div>
               </div>
             )}
           </div>
@@ -273,7 +291,7 @@ export function ModalsAndDrawers() {
                         }}
                         className="rounded-full bg-[#181614] px-3.5 py-1.5 text-[11px] font-medium text-white"
                       >
-                        Add to bag
+                        Add to cart
                       </button>
                     </div>
                   </div>
@@ -744,7 +762,7 @@ export function ModalsAndDrawers() {
                 }}
                 className="flex-1 rounded-full bg-[#181614] py-3 text-xs font-medium text-white"
               >
-                Add to bag
+                Add to cart
               </button>
               <button
                 onClick={() => {

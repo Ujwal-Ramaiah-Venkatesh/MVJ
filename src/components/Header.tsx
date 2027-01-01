@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 import { BUSINESS_INFO, formatINR } from "@/data/catalog";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingBag } from "lucide-react";
 
 export function Header() {
   const {
@@ -39,11 +39,11 @@ export function Header() {
       <header
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "border-b border-[#181614]/8 bg-[#F6F1EA]/88 py-3 backdrop-blur-md"
-            : "bg-transparent py-5"
+            ? "border-b border-[#181614]/8 bg-[#F6F1EA]/90 py-2.5 backdrop-blur-md"
+            : "bg-transparent py-3.5 sm:py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-start justify-between px-5 sm:px-10">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3.5 sm:items-start sm:px-10">
           {/* Left 2-column stacked micro links (desktop) */}
           <nav
             aria-label="Category quick links"
@@ -91,31 +91,31 @@ export function Header() {
           <button
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#181614]/15 bg-[#F6F1EA]/80 text-[#181614] md:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#181614]/15 bg-[#F6F1EA]/85 text-[#181614] md:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>
 
           {/* Center Brand Lockup + Gold & Silver Rate Strip */}
-          <div className="flex flex-col items-center text-center">
+          <div className="flex min-w-0 flex-col items-center text-center">
             <a
               href="#hero"
               className="flex flex-col items-center text-center transition-opacity hover:opacity-80"
             >
-              <span className="font-serif-editorial text-lg font-medium tracking-[0.26em] text-[#181614] sm:text-[22px]">
+              <span className="font-serif-editorial whitespace-nowrap text-[13px] font-medium tracking-[0.18em] text-[#181614] sm:text-[22px] sm:tracking-[0.26em]">
                 {BUSINESS_INFO.shortName}
               </span>
-              <span className="mt-0.5 text-[9px] font-medium tracking-[0.34em] text-[#7B7166] uppercase">
+              <span className="mt-0.5 text-[8px] font-medium tracking-[0.26em] text-[#7B7166] uppercase sm:text-[9px] sm:tracking-[0.34em]">
                 JEWELRIES · DAVANAGERE
               </span>
             </a>
 
-            {/* Live Gold (24K/22K/18K) & Silver (999/925) Rate Strip */}
+            {/* Desktop Live Gold (24K/22K/18K) & Silver (999/925) Rate Strip */}
             <button
               onClick={() => setGoldRateOpen(true)}
               aria-label="Open Mandipet Gold and Silver Rate Desk"
-              className={`mt-2.5 hidden flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-[#181614]/10 bg-white/75 px-4 py-1 text-[10.5px] text-[#4A4138] shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-[#B88B4A] hover:bg-white sm:inline-flex tabular-nums ${
-                scrolled ? "pointer-events-none max-h-0 overflow-hidden border-0 py-0 opacity-0 mt-0" : "opacity-100"
+              className={`mt-2.5 hidden flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-[#181614]/10 bg-white/80 px-4 py-1 text-[10.5px] text-[#4A4138] shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-[#B88B4A] hover:bg-white sm:inline-flex tabular-nums ${
+                scrolled ? "pointer-events-none mt-0 max-h-0 overflow-hidden border-0 py-0 opacity-0" : "opacity-100"
               }`}
             >
               <span className="font-semibold tracking-[0.14em] text-[#9A6F2E] uppercase">
@@ -149,20 +149,20 @@ export function Header() {
             {/* Compact Mobile Rate Pill */}
             <button
               onClick={() => setGoldRateOpen(true)}
-              className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#181614]/10 bg-white/75 px-3 py-0.5 text-[10px] text-[#4A4138] sm:hidden tabular-nums ${
+              className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#181614]/10 bg-white/80 px-2.5 py-0.5 text-[9.5px] text-[#4A4138] shadow-sm sm:hidden tabular-nums ${
                 scrolled ? "hidden" : ""
               }`}
             >
               <span>24K {formatINR(rates.goldRates["24K"])}</span>
-              <span>·</span>
+              <span className="text-[#CBBBA5]">·</span>
               <span>22K {formatINR(rates.goldRates["22K"])}</span>
-              <span>·</span>
-              <span>Ag {formatINR(rates.silverRates["999"])}/g</span>
+              <span className="text-[#CBBBA5]">·</span>
+              <span>Ag {formatINR(rates.silverRates["999"])}</span>
             </button>
           </div>
 
           {/* Right Utility Links */}
-          <div className="flex items-center gap-4 sm:gap-7">
+          <div className="flex shrink-0 items-center gap-3 sm:gap-7">
             <div className="hidden grid-cols-2 gap-x-6 gap-y-1 text-[11.5px] font-medium tracking-[0.02em] text-[#5B5248] lg:grid">
               <button
                 onClick={() => setGoldRateOpen(true)}
@@ -186,7 +186,7 @@ export function Header() {
                 onClick={() => setAccountOpen(true)}
                 className="text-left transition-colors hover:text-[#181614]"
               >
-                Account
+                Saved
               </button>
               <button
                 onClick={() => jumpTo("showroom")}
@@ -198,16 +198,17 @@ export function Header() {
                 onClick={() => setBookingOpen(true)}
                 className="text-left transition-colors hover:text-[#181614]"
               >
-                Book visit
+                Visit shop
               </button>
             </div>
 
-            {/* Sticky Bag Pill */}
+            {/* Sticky Cart Pill (Shortlist Only — Visit Shop to Buy) */}
             <button
               onClick={() => setBagOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#181614]/15 bg-white/85 px-4 py-1.5 text-xs font-medium text-[#181614] shadow-sm transition-all hover:border-[#181614]/40 hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#181614]/15 bg-white/90 px-3 py-1.5 text-[11px] font-medium text-[#181614] shadow-sm transition-all hover:border-[#181614]/40 hover:bg-white sm:px-4 sm:text-xs"
             >
-              <span>Bag</span>
+              <ShoppingBag className="h-3.5 w-3.5 sm:hidden" />
+              <span>Cart</span>
               {bagCount > 0 && (
                 <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#181614] px-1 text-[10px] text-white tabular-nums">
                   {bagCount}
@@ -264,7 +265,7 @@ export function Header() {
               }}
               className="rounded-full border border-[#181614]/20 py-2.5 text-xs font-medium"
             >
-              Today&apos;s Gold Rate
+              Today&apos;s Gold &amp; Silver
             </button>
             <button
               onClick={() => {
@@ -273,7 +274,7 @@ export function Header() {
               }}
               className="rounded-full bg-[#181614] py-2.5 text-xs font-medium text-white"
             >
-              Book a viewing
+              Visit showroom
             </button>
           </div>
         </div>
